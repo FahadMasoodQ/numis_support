@@ -25,10 +25,16 @@
   }
   h1 { font-size: 2rem; letter-spacing: -0.02em; }
   .tagline { color: var(--muted); margin: 8px 0 32px; }
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 40px; }
   .btn {
     display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    padding: 12px 22px; border-radius: 980px; font-weight: 600; margin: 8px 0 40px;
+    padding: 12px 22px; border-radius: 980px; font-weight: 600; border: none; cursor: pointer;
+    font: inherit; font-weight: 600;
   }
+  .btn-secondary {
+    background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .copy-note { font-size: 0.85rem; color: var(--muted); width: 100%; }
   h2 { font-size: 1.05rem; margin: 28px 0 8px; }
   .faq { background: var(--card); border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
   .faq h3 { font-size: 1rem; margin-bottom: 6px; }
@@ -42,7 +48,11 @@
   <p class="tagline">A fast, private income &amp; expense tracker for iPhone. Fully offline, completely free.</p>
 
   <p>Questions, problems, or feature requests — email me and I'll get back to you as soon as I can.</p>
-  <a class="btn" href="mailto:fahadmasood1095@gmail.com?subject=Numis%20Support">Contact Support</a>
+  <div class="btn-row">
+    <a class="btn" href="mailto:numisapphq@gmail.com?subject=Numis%20Support">Contact Support</a>
+    <button class="btn btn-secondary" id="copyBtn" type="button">Copy Email</button>
+    <span class="copy-note" id="copyNote" hidden>numisapphq@gmail.com copied to clipboard.</span>
+  </div>
 
   <h2>Frequently asked</h2>
 
@@ -52,8 +62,8 @@
   </div>
 
   <div class="faq">
-    <h3>How do backups work?</h3>
-    <p>Numis automatically creates an encrypted backup on your device whenever your data changes. You can also trigger one manually from Settings, and restore from a backup at any time — receipts included.</p>
+    <h3>What are Wallets?</h3>
+    <p>Wallets let you keep separate spaces for your money — like "Personal," "Trips," or "Office Party" — each with its own balance. You can carry a wallet's balance forward when you want it to roll over into the next period.</p>
   </div>
 
   <div class="faq">
@@ -64,5 +74,27 @@
   <footer>
     <p><a href="privacy.html">Privacy Policy</a> · Numis does not collect any data.</p>
   </footer>
+
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', async function () {
+      var email = 'numisapphq@gmail.com';
+      var note = document.getElementById('copyNote');
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      note.hidden = false;
+      clearTimeout(window._copyNoteTimer);
+      window._copyNoteTimer = setTimeout(function () { note.hidden = true; }, 2500);
+    });
+  </script>
 </body>
 </html>
