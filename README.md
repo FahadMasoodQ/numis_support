@@ -6,8 +6,8 @@ Published with GitHub Pages from the `main` branch, `/docs` folder.
 
 | Page | URL |
 |------|-----|
-| Support | `https://fahadmasoodq.github.io/numis-support/` |
-| Privacy Policy | `https://fahadmasoodq.github.io/numis-support/privacy.html` |
+| Support | `https://fahadmasoodq.github.io/numis_support/` |
+| Privacy Policy | `https://fahadmasoodq.github.io/numis_support/privacy.html` |
 
 Use the Support URL for **App Store Connect → Support URL**, and the Privacy URL for **Privacy Policy URL**.
 
