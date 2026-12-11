@@ -1,6 +1,6 @@
 # Numis — Support Site
 
-Static support and privacy pages for **Numis**, an offline income & expense tracker for iPhone.
+Static support and privacy pages for **Numis**, a private income & expense tracker for iPhone.
 
 Published with GitHub Pages from the `main` branch, `/docs` folder.
 
